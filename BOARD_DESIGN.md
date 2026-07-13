@@ -19,7 +19,7 @@ The following image shows a render of the custom PCB layout:
 This project was developed and tested on the following hardware:
 
 *   **[OLIMEX ESP32-S3-DevKit-LiPo](https://github.com/OLIMEX/ESP32-S3-DevKit-LiPo)**: This board was used for much of the development. It features a built-in LiPo battery charger and management circuit, which works seamlessly with the software's battery monitoring capabilities.
-*   **Generic ESP32-S3 Dev-board**: Testing was also performed on a no-brand ESP32-S3 development board.
+*   **Generic ESP32-S3 Dev-board**: Smoke testing was also performed on a no-brand ESP32-S3 development board, excluding battery charge measurement
 
 The software is designed to be portable and is expected to work on any ESP32-S3 based board with the correct peripheral connections. The only feature that is highly dependent on the specific board's hardware implementation is the **battery gauging**, which requires a specific voltage divider circuit on the ADC pin as detailed in the pinout table.
 
