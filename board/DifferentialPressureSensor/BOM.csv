@@ -2,7 +2,7 @@ Comment,Designator,Footprint,Quantity,Notes
 PWR_LED,D1,LED_D3.0mm,1,3mm THT status LED
 BMP280_I2C,Ji2c1,JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,"4-pin 2.00mm header/JST-PH for BMP280 (3V3, Switched GND, SCL, SDA)"
 D6F_PH_I2C,Ji2c2,JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,"4-pin 2.00mm header/JST-PH for Omron D6F-PH (3V3, Switched GND, SCL, SDA)"
-RTC_I2C_AO,Ji2c3,JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,"4-pin 2.00mm header/JST-PH for DS3231 RTC (3V3, Always-On GND, SCL, SDA)"
+RTC_I2C_AO,Ji2c3,PinHeader_1x04_P2.54mm_Vertical,1,"4-pin 2.54mm bare THT holes for DS3231 RTC module (3V3, Always-On GND, SCL, SDA)"
 OLED_I2C,Joled1,JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,"4-pin 2.00mm header/JST-PH for 2.42in I2C OLED (3V3, OLED-Switched GND, SCL, SDA)"
 ROTARY,Jrotary1,JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical,1,"5-pin 2.00mm header/JST-PH for Rotary Encoder (GND, 3V3, A, B, BTN)"
 SD_BREAKOUT,Jspi1,PinHeader_1x06_P2.54mm_Vertical,1,"6-pin 2.54mm female pin header for Aliexpress SPI microSD breakout (SGND, MISO, SCLK, MOSI, CS, 3V3)"
