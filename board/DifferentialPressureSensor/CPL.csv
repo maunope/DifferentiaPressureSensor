@@ -1,0 +1,16 @@
+Designator,Val,Package,Mid X,Mid Y,Layer,Rotation
+D1,PWR_LED,LED_D3.0mm,12.075mm,54.075mm,Top,0.0
+Ji2c1,BMP280_I2C,PinHeader_1x04_P2.00mm_Vertical,41.075mm,9.075mm,Top,90.0
+Ji2c2,D6F_PH_I2C,PinHeader_1x04_P2.00mm_Vertical,56.075mm,9.075mm,Top,90.0
+Ji2c3,RTC_I2C_AO,PinHeader_1x04_P2.00mm_Vertical,26.075mm,9.075mm,Top,90.0
+Joled1,OLED_I2C,PinHeader_1x04_P2.00mm_Vertical,71.075mm,9.075mm,Top,90.0
+Jrotary1,ROTARY,PinHeader_1x05_P2.00mm_Vertical,60.075mm,55.075mm,Top,90.0
+Jspi1,SD_SPI,PinHeader_1x06_P2.00mm_Vertical,36.075mm,55.075mm,Top,90.0
+Qi2c1,BS170,TO-92_Inline,12.575mm,35.075mm,Top,0.0
+Qoled1,BS170,TO-92_Inline,12.575mm,15.075mm,Top,0.0
+R1,4.7k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,10.075mm,8.575mm,Top,0.0
+R2,1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,10.075mm,21.575mm,Top,0.0
+R3,1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,10.075mm,41.575mm,Top,0.0
+R4,4.7k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,10.075mm,28.075mm,Top,0.0
+R5,4.7k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,10.075mm,48.075mm,Top,0.0
+U1,ESP32-S3-DEVKIT-LIPO,XCVR_ESP32-S3-DEVKIT-LIPO,58.075mm,33.075mm,Top,270.0

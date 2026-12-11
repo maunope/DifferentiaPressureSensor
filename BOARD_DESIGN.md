@@ -10,7 +10,7 @@ The following diagram shows how the main peripherals are connected to the ESP32 
 
 ![Overall Architecture](/images/overall_arch.png)
 
-The following image shows a render of the custom PCB layout:
+The following image shows a 3D render of the redesigned through-hole (THT) KiCad 9 PCB layout (`0` DRC errors, `0` unconnected pads, copper-free Wi-Fi antenna keepout, fixed `OLED_POWER` on GPIO15, 6-pin SD SPI header with `CS` on GPIO13, and always-on GND for the DS3231 RTC header):
 
 ![PCB Layout Screenshot](./images/board_design_pcb_screenshot.png)
 
@@ -100,6 +100,8 @@ For applications requiring longer I2C bus lengths or higher speeds, dedicated I2
 
 This project was designed using **KiCad**. The main files are:
 
-*   `DifferentialPressureSensor.kicad_pro`: The main KiCad project file.
-*   `DifferentialPressureSensor.kicad_sch`: The schematic file.
-*   `DifferentialPressureSensor.kicad_pcb`: The PCB layout file.
+*   `board/DifferentialPressureSensor/DifferentialPressureSensor.kicad_pro`: The main KiCad project file.
+*   `board/DifferentialPressureSensor/DifferentialPressureSensor.kicad_sch`: The schematic file.
+*   `board/DifferentialPressureSensor/DifferentialPressureSensor.kicad_pcb`: The redesigned THT PCB layout file (KiCad 9, 0 DRC errors).
+*   `board/DifferentialPressureSensor/gerbers/DifferentialPressureSensor-gerbers.zip`: Ready-to-manufacture JLCPCB Gerber + Excellon Drill archive.
+*   `board/DifferentialPressureSensor/BOM.csv` & `CPL.csv`: Bill of Materials and component placement file.

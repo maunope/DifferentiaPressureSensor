@@ -1,0 +1,12 @@
+Comment,Designator,Footprint,Quantity,Notes
+PWR_LED,D1,LED_D3.0mm,1,3mm THT status LED
+BMP280_I2C,Ji2c1,PinHeader_1x04_P2.00mm_Vertical,1,"4-pin 2.00mm header/JST-PH for BMP280 (3V3, Switched GND, SCL, SDA)"
+D6F_PH_I2C,Ji2c2,PinHeader_1x04_P2.00mm_Vertical,1,"4-pin 2.00mm header/JST-PH for Omron D6F-PH (3V3, Switched GND, SCL, SDA)"
+RTC_I2C_AO,Ji2c3,PinHeader_1x04_P2.00mm_Vertical,1,"4-pin 2.00mm header/JST-PH for DS3231 RTC (3V3, Always-On GND, SCL, SDA)"
+OLED_I2C,Joled1,PinHeader_1x04_P2.00mm_Vertical,1,"4-pin 2.00mm header/JST-PH for 2.42in I2C OLED (3V3, OLED-Switched GND, SCL, SDA)"
+ROTARY,Jrotary1,PinHeader_1x05_P2.00mm_Vertical,1,"5-pin 2.00mm header/JST-PH for Rotary Encoder (GND, 3V3, A, B, BTN)"
+SD_SPI,Jspi1,PinHeader_1x06_P2.00mm_Vertical,1,"6-pin 2.00mm header/JST-PH for SPI microSD (SGND, MISO, SCLK, MOSI, CS, 3V3)"
+BS170,"Qi2c1, Qoled1",TO-92_Inline,2,N-Channel 3.3V logic MOSFET TO-92 (BS170 or IRLZ34N for power gating)
+4.7k,"R1, R4, R5",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,3,1/4W Axial THT resistor 4.7k ohm (MOSFET gate pull-down / LED limiter)
+1k,"R2, R3",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,2,1/4W Axial THT resistor 1k ohm (MOSFET gate resistor)
+ESP32-S3-DEVKIT-LIPO,U1,XCVR_ESP32-S3-DEVKIT-LIPO,1,Olimex ESP32-S3-DevKit-LiPo (mount on 2x22 female pin headers)
