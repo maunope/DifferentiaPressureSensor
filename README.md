@@ -90,3 +90,18 @@ Please be aware that this firmware automatically configures any connected DS3231
     *   `ui`: Manages the complete user interface, menu, and pages. See the UI Guide.
     *   `web_server`: Provides a web interface for downloading log files. See the Web UI Guide.
     *   `wifi_manager`: Centralizes Wi-Fi connection and disconnection logic.
+
+## Technical & Safety Disclaimer
+
+> **IMPORTANT — Educational & Amateur Documentation Only**
+>
+> - **Design documentation provided "AS IS"**: All firmware, schematics, PCB layouts, Gerber files, and BOM/CPL files in this repository are provided strictly "AS IS" for educational and experimental purposes. They do **not** constitute a certified commercial product or calibrated safety/medical/HVAC measurement instrument (no CE, RED, FCC, or RoHS certification).
+> - **Builder responsibility**: Anyone who fabricates, assembles, or operates this hardware assumes **sole and full responsibility** for electrical safety, battery safety, compliance with local regulations (e.g., RoHS/EMC/radio), and measurement verification.
+> - **Electrical warnings**: All logic and sensors operate strictly at **3.3V DC** (do **not** apply 5V to the Omron D6F-PH or I2C bus). Charge and power via a certified, double-insulated (**Class II**) 5V USB-C power supply isolated from 230V AC mains, and use only a **3.7V LiPo cell with integrated protection circuitry (PCM/BMS)** and appropriate overcurrent protection.
+
+## License
+
+This repository uses separate open-source licenses for firmware and hardware:
+
+- **Firmware / Software** (`src/`, `lib/`, `include/`): licensed under the **Apache License 2.0** — see [LICENSE](LICENSE) and [LICENSE-SOFTWARE](LICENSE-SOFTWARE).
+- **Hardware** (`board/` — KiCad schematics, PCB layout, Gerbers, BOM/CPL): licensed under the **CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P v2)** — see [LICENSE-HARDWARE](LICENSE-HARDWARE) and [board/LICENSE.txt](board/LICENSE.txt).
