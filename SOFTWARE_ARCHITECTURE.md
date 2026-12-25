@@ -10,6 +10,60 @@ The architecture is designed around a few key principles:
 *   **Asynchronous Communication**: Tasks communicate primarily through message queues, which prevents tasks from blocking each other and keeps the system responsive.
 *   **Shared State with Protection**: A central data structure, protected by a mutex, holds the current state and sensor data, providing a single source of truth for all tasks.
 
+## System Architecture
+
+```mermaid
+flowchart TB
+    subgraph HW_IN["Hardware Input"]
+        ENC["Rotary Encoder & Button (GPIO ISR)"]
+    end
+
+    subgraph TASKS["FreeRTOS Tasks"]
+        ROT["rotary_encoder_task (Prio 7)"]
+        UI["uiRender_task (Prio 6)"]
+        MAIN["main_task (Prio 5)"]
+        LOG["datalogger_task (Prio 5)"]
+        WEB["Web Server Task (esp_http_server)"]
+        USB["USB Mass Storage (TinyUSB MSC)"]
+    end
+
+    subgraph SHARED["Shared State & Buses (Mutex-Protected)"]
+        BUF["g_sensor_buffer (g_sensor_buffer_mutex)"]
+        CMDST["g_command_status (g_command_status_mutex)"]
+        I2C["I2C_NUM_0 Bus (g_i2c_bus_mutex)"]
+        SD["SPI microSD FS (g_sdcard_mutex)"]
+    end
+
+    subgraph HW_OUT["Peripherals"]
+        OLED["OLED Display (I2C_NUM_1)"]
+        SENS["BMP280 / D6F-PH / DS3231 / ADC"]
+        WIFI["Wi-Fi / HTTP"]
+        PC["Host PC (USB-C)"]
+    end
+
+    ENC -->|ISR| ROT
+    ROT -->|ui_event_queue| UI
+    UI -->|g_app_cmd_queue| MAIN
+    UI -->|read| BUF
+    UI -->|read| CMDST
+    UI --> OLED
+
+    MAIN -->|g_datalogger_cmd_queue| LOG
+    MAIN -->|write| CMDST
+    MAIN -->|start / stop| WEB
+    MAIN -->|arbitrate| USB
+    LOG -->|APP_CMD_LOG_COMPLETE_SLEEP_NOW| MAIN
+    LOG -->|write| BUF
+    LOG --> I2C
+    I2C --> SENS
+
+    LOG --> SD
+    WEB --> SD
+    USB -->|exclusive mount| SD
+    WEB --> WIFI
+    USB --> PC
+```
+
 ## Task Overview
 
 The system is composed of several key tasks, each with a specific role and priority. In FreeRTOS, a higher number indicates a higher priority.
@@ -76,6 +130,24 @@ This task handles all sensor reading and data storage.
 
 ## Exclusive File System Access
 
+```mermaid
+flowchart LR
+    USB["USB Mass Storage (Highest Priority)"]
+    MAIN["main_task (Arbiter)"]
+    WEB["Web Server (List / Download / Delete)"]
+    LOG["datalogger_task (CSV Writes)"]
+    MTX{"g_sdcard_mutex"}
+    SD[("microSD Card (FATFS)")]
+
+    USB -->|"Host mounted"| MAIN
+    MAIN -->|"Stops Web & pauses Logger"| USB
+    USB -->|"Exclusive raw access"| SD
+    WEB -->|"Serialized FS ops"| MTX
+    LOG -->|"Serialized FS ops"| MTX
+    MAIN -->|"Format: pauses Logger"| MTX
+    MTX --> SD
+```
+
 The SD card is a critical shared resource. To prevent file system corruption, all file system operations are protected by a dedicated mutex (`g_sdcard_mutex` in the `spi_sdcard` library). This ensures that only one operation (e.g., writing a log line, deleting a file, listing files for the web server) can occur at a time, even when multiple tasks are running concurrently.
 
 There are three components that can access the SD card:
@@ -94,6 +166,33 @@ The access rules are as follows:
 This mutex-based approach provides more efficient and responsive operation than pausing entire tasks, while still guaranteeing data integrity.
 
 ## Power Management & Deep Sleep
+
+```mermaid
+flowchart TD
+    SLEEP(["Deep Sleep (RTC always-on, MOSFET rails OFF)"])
+    WAKE{"Wakeup Source"}
+    TIMER_BOOT["Timer Wakeup (Headless Logging)"]
+    GPIO_BOOT["GPIO Button Wakeup (Full Boot + OLED UI)"]
+    ACTIVE["Active Operation (UI + Datalogger + Optional Web UI)"]
+    UI_SUSP["UI Inactive -> uiRender_task Suspended"]
+    LOG_DONE["datalogger_task sends APP_CMD_LOG_COMPLETE_SLEEP_NOW"]
+    CHECK{"UI suspended & Web Server OFF?"}
+    PAUSE["main_task sends DATALOGGER_CMD_PAUSE_WRITES"]
+    SHUTDOWN["Deinit SD & Wi-Fi -> Cut Peripheral Rails -> Save RTC State"]
+
+    SLEEP --> WAKE
+    WAKE -->|"Timer expires"| TIMER_BOOT
+    WAKE -->|"Encoder button"| GPIO_BOOT
+    TIMER_BOOT --> LOG_DONE
+    GPIO_BOOT --> ACTIVE
+    ACTIVE -->|"inactivity_timeout_ms"| UI_SUSP
+    UI_SUSP --> LOG_DONE
+    LOG_DONE --> CHECK
+    CHECK -->|"No"| ACTIVE
+    CHECK -->|"Yes"| PAUSE
+    PAUSE --> SHUTDOWN
+    SHUTDOWN -->|"esp_deep_sleep_start()"| SLEEP
+```
 
 The device is designed for low-power operation by using a deep sleep cycle. The `main_task` is responsible for managing the sleep and wake logic.
 
