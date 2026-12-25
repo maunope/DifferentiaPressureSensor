@@ -15,52 +15,14 @@ This guide explains how to navigate and use the user interface of the Differenti
 
 The top-right corner of the screen displays persistent icons that provide at-a-glance information about the device's status.
 
-*   **Battery Icon**: Shows the current battery charge level. The fill level represents the remaining charge.
-
-    ```
-    +--------------------+
-    | Main Menu      [[]] <-- Battery Icon
-    | ...                |
-    +--------------------+
-    ```
-
-*   **Charging Icon**: When the device is connected to USB power, a lightning bolt symbol appears **inside** the battery icon.
-
-    ```
-    +--------------------+
-    | Main Menu      [[#]] <-- Charging Icon
-    | ...                |
-    +--------------------+
-    ```
-
-*   **SD Card or Sensor Error**: If the device fails to write to the SD card or a sensor fails to initialize or read, an **error icon (!!)** will appear to the **left** of the battery icon. This icon persists until the condition is resolved.
-
-    ```
-    +--------------------+
-| Main Menu   !! [[]] <-- Error Icon
-    | ...                |
-    +--------------------+
-    ```
-
-*   **USB Connection Icon**: When the device is connected to a computer and mounted as a USB drive, a **USB plug icon** will appear. This indicates that the SD card is accessible from your computer. While this icon is active, other status icons (like SD Error, Paused, and High-Frequency) are hidden, as logging is temporarily suspended.
-
-*   **Paused Icon**: When data logging is paused via the "Sampling Mode" menu, a **pause icon (||)** will appear to the left of the battery icon. In this mode, the device will not write any new data to the SD card and will not enter deep sleep automatically.
-
-    ```
-    +--------------------+
-| Main Menu   || [[]] <-- Paused Icon
-    | ...                |
-    +--------------------+
-    ```
-
-*   **High-Frequency Mode**: When enabled, a **fast-forward icon (>>)** appears to the left of the battery icon. This indicates that the device is using shorter logging and sleep intervals.
-
-    ```
-    +--------------------+
-| Main Menu   >> [[]] <-- HF Mode Icon
-    | ...                |
-    +--------------------+
-    ```
+| Status | Description | Simulated OLED View |
+| :--- | :--- | :---: |
+| **Battery** | Shows the current battery charge level (fill level = remaining charge). | <img src="images/ui/ui_main_menu.png" alt="Battery Status Icon" width="260"/> |
+| **Charging** | Connected to USB power: a lightning bolt appears **inside** the battery icon. | <img src="images/ui/ui_status_charging.png" alt="Charging Status Icon" width="260"/> |
+| **SD / Sensor Error (`!!`)** | SD write failure or sensor read/init error. Persists until resolved. | <img src="images/ui/ui_status_error.png" alt="Error Status Icon" width="260"/> |
+| **USB Drive Mounted** | Connected to a PC as a USB Mass Storage device (logging suspended; other status icons hidden). | <img src="images/ui/ui_status_usb.png" alt="USB Connected Icon" width="260"/> |
+| **Paused (`P`)** | Data logging is paused via **Sampling Mode** (no SD writes, no auto deep sleep). | <img src="images/ui/ui_status_paused.png" alt="Paused Status Icon" width="260"/> |
+| **High-Frequency (`>>`)** | High-Frequency mode enabled (shorter logging and sleep intervals). | <img src="images/ui/ui_status_hf.png" alt="High Frequency Icon" width="260"/> |
 
 ## Main Screens
 
@@ -70,49 +32,21 @@ This is the default screen shown on startup. It is composed of two pages that yo
 
 #### Page 1: Sensor Readings
 
-This page shows the primary environmental sensor data, now with icons for clarity.
+Shows the current CET date/time, temperature (`C°`), atmospheric pressure (`kPa`), and differential pressure (`Pa`) with dedicated icons.
 
-```
-+--------------------+
-| Sensor Data        |
-|                    |
-| 2023-10-27 14:30:15|  <-- Current Date & Time (CET)
-|                    |
-| T: 24.51 C         |  <-- Temperature
-| P: 101325 Pa       |  <-- Atmospheric Pressure
-| DP: -2.34 Pa       |  <-- Differential Pressure
-+--------------------+
-```
+<img src="images/ui/ui_sensor_page1.png" alt="Sensor Data Page 1" width="340"/>
 
 #### Page 2: System Information
 
-This page displays system-level information, including the persistent uptime and the time of the last successful write to the SD card.
+Displays persistent awake uptime (`D:HH:MM:SS`), last SD write attempt, last successful SD write, and battery voltage/percentage.
 
-```
-+--------------------+
-| Sensor Data        |
-|                    |
-| Uptime: 0:01:23:45 |  <-- Total awake time (D:HH:MM:SS)
-|                    |
-| lw: 14:30:05       |  <-- Time of last successful SD write
-+--------------------+
-```
+<img src="images/ui/ui_sensor_page2.png" alt="Sensor Data Page 2" width="340"/>
 
 ### View Config Screen
 
-This page allows you to view the current configuration parameters loaded from the `config.ini` file. You can scroll through the parameters using the rotary encoder.
+Displays the current configuration parameters loaded from `config.ini`. Rotate the encoder to scroll through pages.
 
-```
-+--------------------+
-| View Config        |
-| v_div_ratio        |
-|  4.1333            |
-| inactive_ms        |
-|  30000             |
-| sleep_ms           |
-|  60000             |
-+--------------------+
-```
+<img src="images/ui/ui_view_config.png" alt="View Config Screen" width="340"/>
 
 ## Menu System
 
@@ -120,77 +54,31 @@ A short press on the button from the main data screen enters the menu system.
 
 ### Main Menu
 
-```
-+--------------------+
-| Main Menu          |
-|> Sensor data       |
-|  Options >         |
-|  Web Server >      |
-|  High Freq. Mode   |
-|  About             |
-|                    |
-|                    |
-+--------------------+
-```
+<img src="images/ui/ui_main_menu.png" alt="Main Menu" width="340"/>
 
 *   **Sensor data**: Returns to the main data display screen.
-*   **High Freq. Mode**: Enters a menu to enable or disable high-frequency logging mode. This mode is temporary and resets on reboot.
-*   **Sampling Mode**: Enters a submenu to control the data logging behavior. These modes persist through deep sleep cycles but are reset to "Normal" on a full reboot.
-*   **Web Server**: Enables a web server to allow data files download through WiFi, pauses data logging and disables sleep.
-*   **Options**: Enters the `Options` submenu for device settings.
-*   **About**: Displays a QR code and a short link to the project's GitHub repository.
+*   **Sampling Mode**: Enters a submenu to control data logging behavior (`High Frequency`, `Normal`, `Paused`). These modes persist through deep sleep cycles and reset to `Normal` on a full reboot.
+*   **Web Server**: Starts the Wi-Fi web server to download/preview/delete log files, pausing logging and disabling sleep.
+*   **Options**: Enters the `Options` submenu for RTC, File System, and Config viewer.
+*   **About**: Displays a QR code, repository URL, and firmware build info.
 
 ### Sampling Mode Submenu
 
-This menu allows you to change how the datalogger operates for the current session.
+<img src="images/ui/ui_sampling_mode.png" alt="Sampling Mode Submenu" width="340"/>
 
-```
-+--------------------+
-| Sample Mode        |
-|> High Frequency    |
-|  Normal            |
-|  Paused            |
-|                    |
-|                    |
-|                    |
-+--------------------+
-```
+### Web Server Page
 
+When you start the web server from the menu, the device connects to your Wi-Fi and displays a scannable QR code (rotate the encoder to toggle the text URL view).
 
-### Web Server page
+<img src="images/ui/ui_web_server_qr.png" alt="Web Server QR Code" width="340"/>
 
-When you start the web server from the menu, the device will connect to your Wi-Fi and display a QR code and a URL on the OLED screen. You can scan the QR code or enter the URL into a web browser on a device connected to the same network.
-
-```
-+--------------------+
-|                    |
-|    ████████████    |
-|    █ ▄▄▄▄▄▄ █ █    |
-|    █ █▄█▄█▄ █ █    |
-|    █▄▄▄▄▄▄▄█ █    |
-|                    |
-+--------------------+
-```
-
-*   **Download**: Click the "Download" button to save a CSV file to your device.
-*   **Delete**: Click the "Delete" button to permanently remove a file from the SD card.
-*   **Preview**: Click the "Preview" button to view the contents of a CSV file directly in your browser. This feature loads the file in chunks, making it fast and mobile-friendly. It includes a "sticky" header so you always see the column titles, and "Load More" / "Load All" buttons for viewing large files.
-
+*   **Download**: Save a CSV file to your device.
+*   **Delete**: Permanently remove a file from the SD card.
+*   **Preview**: View CSV file contents directly in your browser in fast, mobile-friendly chunks with a sticky header and "Load More" / "Load All" controls.
 
 ### Options Menu
 
-```
-+--------------------+
-| Options            |
-|> Real Time Clock > |
-|  File System >     |
-|  View Config       |
-|  Back              |
-|                    |
-|                    |
-+--------------------+
-```
-
+<img src="images/ui/ui_options_menu.png" alt="Options Menu" width="340"/>
 
 *   **Real Time Clock**: Enters a submenu for time-related actions.
 *   **File System**: Enters a submenu for SD card actions.
@@ -199,49 +87,20 @@ When you start the web server from the menu, the device will connect to your Wi-
 
 ### Real Time Clock Submenu
 
-```
-+--------------------+
-| Real Time Clock    |
-|> Set Time (build)  |
-|  Sync NTP          |
-|  Back              |
-|                    |
-|                    |
-|                    |
-+--------------------+
-```
+<img src="images/ui/ui_rtc_menu.png" alt="Real Time Clock Submenu" width="340"/>
 
-*   **Set Time (build)**: Sets the DS3231 RTC to the time the firmware was compiled. A confirmation screen will appear.
-*   **Sync NTP**: Attempts to connect to Wi-Fi (using credentials from `config.ini`) and synchronize the RTC with an internet time server.
+*   **Sync RTC w/ NTP**: Connects to Wi-Fi (using credentials from `config.ini`) and synchronizes the DS3231 RTC with an NTP server.
+*   **Build ts to RTC**: Sets the DS3231 RTC to the firmware compilation timestamp (confirmation screen appears).
 
 ### File System Submenu
 
-```
-+--------------------+
-| File System        |
-|> View Stats        |
-|  Format SD         |
-|  Back              |
-|                    |
-|                    |
-|                    |
-+--------------------+
-```
+<img src="images/ui/ui_fs_menu.png" alt="File System Submenu" width="340"/>
 
-*   **View Stats**: Shows a page with SD card statistics, including free space and file count.
-*   **Format SD**: **(Warning!)** Enters a confirmation screen to format the SD card, which will erase all data.
+*   **Stats**: Displays SD card statistics (free space and file count).
+*   **Format SD Card**: **(Warning!)** Enters a confirmation screen to format the SD card, erasing all data.
 
 ### About Page
 
-Selecting "About" from the Main Menu will display a QR code. Scan this with your phone to visit the project's source code repository.
+Selecting "About" from the Main Menu displays a QR code pointing to the project repository (rotate the encoder to view the text URL and firmware build date/time).
 
-```
-+--------------------+
-|                    |
-|    ████████████    |
-|    █ ▄▄▄▄▄▄ █ █    |
-|    █ █▄█▄█▄ █ █    |
-|    █▄▄▄▄▄▄▄█ █    |
-|                    |
-+--------------------+
-```
+<img src="images/ui/ui_about_qr.png" alt="About Page QR Code" width="340"/>
