@@ -65,6 +65,24 @@ For more details on the custom PCB, see the [board design documentation](BOARD_D
 Please be aware that this firmware automatically configures any connected DS3231 Real-Time Clock with specific default settings upon boot. These settings are optimized for low-power operation and resilience. For details on the exact register values being set, please refer to the `readme.md` file located in the `lib/i2c_ds3231/` directory.
 
 
+## Flashing & Building Firmware
+
+### Option 1: Precompiled Binary (Recommended — No Build Tools Needed)
+
+Download `diff-pressure-esp32s3-factory.bin` (merged bootloader + partition table + release firmware) from the **[Releases](https://github.com/maunope/DifferentiaPressureSensor/releases/latest)** page:
+
+- **From Browser (Chrome / Edge, zero install):** Open [Espressif esptool-js](https://espressif.github.io/esptool-js/), click **Connect**, set Flash Address to **`0x0`**, select `diff-pressure-esp32s3-factory.bin`, and click **Program**.
+- **From Terminal (`esptool`):**
+  ```bash
+  esptool.py --chip esp32s3 write_flash 0x0 diff-pressure-esp32s3-factory.bin
+  ```
+
+### Option 2: Build from Source (PlatformIO)
+
+```bash
+pio run -e systemsesp32s3_release -t upload
+```
+
 ### Usage
 
 1.  **Configuration**: Copy the `config_sample.ini` file to the root of your SD card and rename it to `config.ini`. Edit this file to set your Wi-Fi credentials, sensor model, and other parameters.

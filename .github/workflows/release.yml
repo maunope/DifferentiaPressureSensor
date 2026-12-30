@@ -1,0 +1,77 @@
+name: Build & Release Firmware
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: ${{ runner.os }}-pio-${{ hashFiles('platformio.ini') }}
+          restore-keys: |
+            ${{ runner.os }}-pio-
+
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+
+      - name: Build ESP32-S3 release firmware
+        run: pio run -e systemsesp32s3_release
+
+      - name: Package release binaries and checksums
+        run: |
+          mkdir -p dist
+          cp .pio/build/systemsesp32s3_release/firmware-factory.bin dist/diff-pressure-esp32s3-factory.bin
+          cp .pio/build/systemsesp32s3_release/firmware.bin         dist/diff-pressure-esp32s3-app.bin
+          (cd dist && sha256sum *.bin > SHA256SUMS.txt)
+          ls -lh dist/
+          cat dist/SHA256SUMS.txt
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: diff-pressure-esp32s3-firmware
+          path: dist/*
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            ### Precompiled Firmware Binaries (`ESP32-S3` Release)
+
+            | File | Flash Address | Description |
+            | :--- | :---: | :--- |
+            | `diff-pressure-esp32s3-factory.bin` | `0x0` | Complete merged image (bootloader + partition table + firmware) — recommended for first-time flash |
+            | `diff-pressure-esp32s3-app.bin` | `0x10000` | Application partition binary only |
+
+            #### Quick USB Flash (No PlatformIO Needed)
+            - **Browser (Chrome / Edge):** Open [Espressif esptool-js](https://espressif.github.io/esptool-js/), connect your ESP32-S3 board over USB, set **Flash Address** to `0x0`, select `diff-pressure-esp32s3-factory.bin`, and click **Program**.
+            - **CLI (`esptool`):**
+              ```bash
+              esptool.py --chip esp32s3 write_flash 0x0 diff-pressure-esp32s3-factory.bin
+              ```
+
+            After flashing, copy `config_sample.ini` to the root of your microSD card as `config.ini` and edit your Wi-Fi / sensor parameters.
+          files: |
+            dist/diff-pressure-esp32s3-factory.bin
+            dist/diff-pressure-esp32s3-app.bin
+            dist/SHA256SUMS.txt
